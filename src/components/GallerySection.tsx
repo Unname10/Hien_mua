@@ -1,9 +1,9 @@
-import gallery01 from "../assets/images/gallery-01.jpg";
-import gallery02 from "../assets/images/gallery-02.jpg";
-import gallery03 from "../assets/images/gallery-03.jpg";
-import gallery04 from "../assets/images/gallery-04.jpg";
-import gallery05 from "../assets/images/gallery-05.jpg";
-import gallery06 from "../assets/images/gallery-06.jpg";
+import gallery01 from "../assets/images/gallery-01.webp";
+import gallery02 from "../assets/images/gallery-02.webp";
+import gallery03 from "../assets/images/gallery-03.webp";
+import gallery04 from "../assets/images/gallery-04.webp";
+import gallery05 from "../assets/images/gallery-05.webp";
+import gallery06 from "../assets/images/gallery-06.webp";
 
 const GALLERY_ITEMS = [
   {
@@ -90,6 +90,8 @@ export function GallerySection() {
             className={`group relative overflow-hidden bg-[#C7D6CA] ${item.spanClass} ${item.heightClass} ${item.shapeClass}`}
           >
             <img
+              loading="lazy"
+              decoding="async"
               src={item.src}
               alt={item.alt}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

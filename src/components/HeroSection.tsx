@@ -1,5 +1,5 @@
 import { MessageSquare } from "lucide-react";
-import heroRain from "../assets/images/hero-rain.jpg";
+import heroRain from "../assets/images/hero-rain.webp";
 
 const HERO_IMAGE = heroRain;
 
@@ -25,6 +25,7 @@ export function HeroSection() {
       <section className="relative flex min-h-145 flex-col justify-between overflow-hidden rounded-[28px] bg-[#1F241D] px-6 py-10 text-white md:min-h-170 md:px-10 md:py-16">
         {/* Background photo & atmospheric overlay */}
         <img
+          fetchPriority="high"
           src={HERO_IMAGE}
           alt="Lá trúc dưới cơn mưa Huế tại Hiên Mưa"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-55"
