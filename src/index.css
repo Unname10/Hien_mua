@@ -1,1 +1,43 @@
+@import "./assets/fonts/fonts.css";
 @import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+
+  --color-sage-bg: #E7EEE8;
+  --color-sage-section: #DCE8DF;
+  --color-cream-section: #F9FCF7;
+  --color-forest: #1F3529;
+  --color-terracotta: #C1543A;
+  --color-terracotta-hover: #AD472E;
+  --color-peach: #E8997F;
+  --color-border-warm: #CEC5B8;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-sage-bg);
+    color: var(--color-forest);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
