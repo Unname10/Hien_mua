@@ -1,78 +1,70 @@
-# React + TypeScript + Vite
+# Hiên Mưa — Quán vườn giữa lòng Huế
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **Lưu ý:** Đây chỉ là dự án landing page mẫu phục vụ mục đích trưng bày / portfolio. Toàn bộ thông tin trên trang (tên quán, địa chỉ, số điện thoại/Zalo, thực đơn, giá cả và đánh giá khách hàng) đều là dữ liệu giả lập (ảo), không đại diện cho cơ sở kinh doanh có thật.
 
-Currently, two official plugins are available:
+Landing page giới thiệu quán cà phê sân vườn **Hiên Mưa** (Kiệt 28 Nguyễn Công Trứ, Phú Hội, TP. Huế), được xây dựng bằng React, TypeScript, Tailwind CSS v4 và Vite.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tính năng & bố cục
 
-## React Compiler
+- **Header cố định & điều hướng responsive**: Thanh điều hướng bo góc, menu rút gọn trên thiết bị di động và nút nổi `Đặt bàn / Zalo`.
+- **Hero & Marquee**: Giới thiệu thông điệp chính, tem giờ mở cửa `7–22h`, các tiện ích nổi bật (`Wifi mạnh`, `Ổ cắm từng bàn`, `Sân vườn xanh`, `Nhạc acoustic`) và dải chữ chạy.
+- **Câu chuyện Hiên Mưa (`01`)**: 3 thẻ giới thiệu giá trị cốt lõi của quán.
+- **Thực đơn nhà Hiên (`02`)**: Chuyển đổi danh mục tương tác giữa **Cà phê**, **Trà** và **Bánh Huế**.
+- **Góc vườn & quầy pha chế (`03`)**: Lưới 6 ảnh không gian quán với khung bo vòm.
+- **Khách ghé Hiên nói gì (`04`)**: Đánh giá 5 sao từ khách hàng.
+- **Ghé thăm & Đặt bàn trước (`05` – `06`)**: Thông tin giờ mở cửa, địa chỉ kèm liên kết Google Maps, và biểu mẫu đặt bàn trước kèm nút liên hệ Zalo.
+- **Tối ưu tài nguyên**:
+  - Toàn bộ hình ảnh được lưu nội bộ dưới định dạng `.webp` (đã tối ưu kích thước hiển thị và nén 65%).
+  - Bộ font `Be Vietnam Pro` và `Playfair Display` được lưu tại `public/fonts/` (chỉ giữ các weight thực tế sử dụng), khai báo `@font-face` gộp chung trong `src/index.css` và `preload` các font chính trong `index.html`.
+  - Bổ sung đầy đủ thẻ `<meta>` SEO, Open Graph và Twitter Card.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Công nghệ sử dụng
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+- [React 19](https://react.dev/) & [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`)
+- [Vite 8](https://vite.dev/)
+- [Lucide React](https://lucide.dev/)
 
-## Expanding the ESLint configuration
+## Cấu trúc thư mục
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+├── public/
+│   ├── favicon.svg
+│   └── fonts/                  # Bộ font .woff2 (Be Vietnam Pro & Playfair Display)
+├── src/
+│   ├── assets/images/          # 7 ảnh .webp (hero & gallery)
+│   ├── components/
+│   │   ├── LogoMark.tsx
+│   │   ├── Navbar.tsx
+│   │   ├── HeroSection.tsx
+│   │   ├── StorySection.tsx
+│   │   ├── MenuSection.tsx
+│   │   ├── GallerySection.tsx
+│   │   ├── ReviewsSection.tsx
+│   │   ├── VisitAndBookingSection.tsx
+│   │   └── Footer.tsx
+│   ├── App.tsx
+│   ├── index.css               # @font-face, @theme và animation marquee
+│   └── main.tsx
+├── index.html                  # Meta SEO/OG/Twitter và preload font chính
+└── package.json
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Cài đặt & chạy dự án
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+# Cài đặt thư viện
+npm install
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# Chạy môi trường phát triển
+npm run dev
 
+# Kiểm tra lint
+npm run lint
+
+# Kiểm tra kiểu TypeScript và build production
+npm run build
+
+# Xem trước bản build production
+npm run preview
 ```
